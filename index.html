@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approach — know the walk before you go</title>
+<meta name="description" content="Step counts, stairs and inclines from the curb to your seat, for public venues.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#" data-nav="venues">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="dot"></span><span class="rule"></span><span class="dot end"></span>
+      </span>
+      <span class="brand-name">Approach</span>
+    </a>
+    <p class="brand-tag">Know the walk before you go</p>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- VENUE LIST -->
+  <section id="view-venues" class="view">
+    <div class="lede">
+      <h1>How far is it, really?</h1>
+      <p>Step counts, stairs, inclines and rest points for the exact path from where you arrive to where you sit. Measured once, then kept current by the people who walk it.</p>
+    </div>
+
+    <div class="stride-bar">
+      <label for="stride-select">Count steps using</label>
+      <select id="stride-select"></select>
+      <span class="stride-note" id="stride-note"></span>
+    </div>
+
+    <div class="profile-panel" id="profile-panel">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Your profile</h2>
+          <p class="hint">Filter venues by what actually works for you, not just what's playing.</p>
+        </div>
+        <button class="link-btn" type="button" id="profile-reset">Clear all</button>
+      </div>
+
+      <div class="profile-grid">
+        <fieldset class="field">
+          <legend>Environment</legend>
+          <label class="chk"><input type="checkbox" id="env-indoor"> Indoor</label>
+          <label class="chk"><input type="checkbox" id="env-outdoor"> Outdoor</label>
+          <label class="chk"><input type="checkbox" id="env-mixed"> Mixed</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="size-select">Largest venue size</label>
+          <select id="size-select"></select>
+        </div>
+
+        <div class="field">
+          <label for="walktime-select">Longest walk you'll do</label>
+          <select id="walktime-select">
+            <option value="">Any</option>
+            <option value="5">Up to 5 min</option>
+            <option value="10">Up to 10 min</option>
+            <option value="20">Up to 20 min</option>
+            <option value="30">Up to 30 min</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="stairs-select">Stairs you'll take</label>
+          <select id="stairs-select">
+            <option value="">Any</option>
+            <option value="0">Step-free only</option>
+            <option value="10">Up to 10 steps</option>
+            <option value="25">Up to 25 steps</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="incline-select">Steepest grade</label>
+          <select id="incline-select">
+            <option value="">Any</option>
+            <option value="3">Nothing over 3% — near level</option>
+            <option value="5">Nothing over 5%</option>
+            <option value="8">Nothing over 8%</option>
+          </select>
+        </div>
+
+        <fieldset class="field">
+          <legend>Getting there</legend>
+          <label class="chk"><input type="checkbox" id="need-dropoff"> Drop-off at the doors</label>
+          <label class="chk"><input type="checkbox" id="need-rests"> Rest stops on the way</label>
+          <label class="chk"><input type="checkbox" id="avoid-sun"> No full-sun walk in</label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Cooling</legend>
+          <label class="chk"><input type="checkbox" id="need-icebox"> ICEBOX on site</label>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Seating</legend>
+          <label class="chk"><input type="checkbox" id="seat-integrated"> Integrated seating</label>
+          <label class="chk"><input type="checkbox" id="seat-sightline"> Clear sightline</label>
+          <label class="chk"><input type="checkbox" id="seat-companion"> Companion seat</label>
+        </fieldset>
+      </div>
+    </div>
+
+    <h2 class="section-head">Venues <span class="count" id="match-count"></span></h2>
+    <ul class="venue-list" id="venue-list"></ul>
+
+    <p class="disclaimer">Two venues are marked "(concept demo)" — invented, to show what a fully surveyed, ICEBOX-equipped venue looks like. The rest are real venues: their policies, elevators, and drop-off locations come from each venue's own published accessibility information ("Venue-published"), but no venue publishes exact walking distances — so every step count, meter, and stair figure below is Approach's own rough estimate, pending a real survey. Nothing here should be used to plan a real trip yet.</p>
+  </section>
+
+  <!-- ROUTE PLANNER -->
+  <section id="view-route" class="view" hidden>
+    <button class="back" data-nav="venues">Back to venues</button>
+
+    <div class="venue-head">
+      <div>
+        <h1 id="venue-name"></h1>
+        <p class="meta"><span id="venue-kind"></span> · <span id="venue-city"></span></p>
+      </div>
+      <div class="venue-badges" id="venue-trust"></div>
+    </div>
+
+    <p class="venue-note" id="venue-note"></p>
+
+    <dl class="facts" id="venue-facts"></dl>
+
+    <h2 class="section-head">Cooling &amp; ICEBOX</h2>
+    <p class="hint section-hint">ICEBOX is a loanable insulated case that clips to a rollator frame or carries as a shoulder tote. It holds phase-change packs cold for a full event with no power and no charging, so a spent pack can be swapped rather than endured. It doesn't exist at any real venue yet — "proposed" marks a venue identified as a strong first pilot site.</p>
+    <div class="passport-list" id="cooling-list"></div>
+
+    <h2 class="section-head">Parking &amp; drop-off</h2>
+    <div class="passport-list" id="parking-list"></div>
+
+    <h2 class="section-head">Elevators</h2>
+    <div class="passport-list" id="elevator-list"></div>
+
+    <h2 class="section-head">Restrooms</h2>
+    <div class="passport-list" id="restroom-list"></div>
+
+    <h2 class="section-head">Seating</h2>
+    <div class="passport-list" id="seating-list"></div>
+
+    <h2 class="section-head">Build your trip</h2>
+    <div class="builder">
+      <div class="field">
+        <label for="origin-select">Starting from</label>
+        <select id="origin-select"></select>
+      </div>
+      <div class="field">
+        <label for="section-select">Going to</label>
+        <select id="section-select"></select>
+      </div>
+      <fieldset class="field detours">
+        <legend>Add a round trip from your seat</legend>
+        <div id="detour-list"></div>
+      </fieldset>
+    </div>
+
+    <div class="totals" id="totals"></div>
+
+    <div class="exertion" id="exertion"></div>
+
+    <div class="flags" id="flags"></div>
+
+    <h2 class="section-head">The route, segment by segment</h2>
+    <ol class="route" id="route"></ol>
+
+    <h2 class="section-head">Recent reports</h2>
+    <div id="reports"></div>
+
+    <div class="contribute">
+      <h3>Add to this venue's passport</h3>
+      <p>Know something about cooling, parking, an elevator, a restroom, or accessible seating that isn't listed above? Add it.</p>
+      <form class="contribute-form" id="passport-form">
+        <div class="field">
+          <label for="passport-category">What are you adding?</label>
+          <select id="passport-category">
+            <option value="cooling">Cooling / ICEBOX</option>
+            <option value="parking">Parking / drop-off</option>
+            <option value="elevator">Elevator</option>
+            <option value="restroom">Restroom</option>
+            <option value="seating">Seating</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="passport-text">What did you find?</label>
+          <input type="text" id="passport-text" placeholder="e.g. Elevator near Gate D, staff-operated" required>
+        </div>
+        <button class="btn primary" type="submit">Add to passport</button>
+      </form>
+
+      <h3>Walked this route or attended an event here?</h3>
+      <p>Record your walk to help confirm the numbers, or flag something that has changed since it was surveyed.</p>
+      <form class="contribute-form" id="report-form">
+        <div class="field">
+          <label for="report-tag">Tag</label>
+          <select id="report-tag">
+            <option value="elevator">Elevator</option>
+            <option value="correction">Correction</option>
+            <option value="heat">Heat / exertion</option>
+            <option value="icebox">ICEBOX</option>
+            <option value="seating">Seating</option>
+            <option value="good">Good experience</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="report-text">What happened?</label>
+          <textarea id="report-text" rows="3" placeholder="What changed, or how the walk actually felt" required></textarea>
+        </div>
+        <button class="btn" type="submit">Submit report</button>
+      </form>
+
+      <p class="stub-msg" id="stub-msg" role="status"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Approach is a design prototype. Route data is invented for demonstration and should not be used to plan a real trip.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

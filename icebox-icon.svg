@@ -1,0 +1,31 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Icon of a rollator with an ICEBOX cold-storage case">
+  <!-- Rear wheel -->
+  <circle cx="15" cy="49" r="6.5" fill="#E7EBEE" stroke="#1B1F23" stroke-width="2.25"/>
+  <circle cx="15" cy="49" r="1.6" fill="#1B1F23"/>
+  <!-- Front wheel -->
+  <circle cx="47" cy="49" r="6.5" fill="#E7EBEE" stroke="#1B1F23" stroke-width="2.25"/>
+  <circle cx="47" cy="49" r="1.6" fill="#1B1F23"/>
+
+  <!-- Frame legs -->
+  <path d="M15 43 L13 17" fill="none" stroke="#1B1F23" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M47 43 L49 17" fill="none" stroke="#1B1F23" stroke-width="2.25" stroke-linecap="round"/>
+
+  <!-- Handlebar -->
+  <path d="M13 17 Q31 11 49 17" fill="none" stroke="#1B1F23" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M12 14.5 L13.5 20" fill="none" stroke="#1B1F23" stroke-width="2.25" stroke-linecap="round"/>
+  <path d="M50 14.5 L48.5 20" fill="none" stroke="#1B1F23" stroke-width="2.25" stroke-linecap="round"/>
+
+  <!-- Seat -->
+  <rect x="11" y="29" width="42" height="6.5" rx="3.25" fill="#F4F6F7" stroke="#1B1F23" stroke-width="2"/>
+
+  <!-- ICEBOX cold-storage case, slung beneath the seat -->
+  <rect x="15" y="38" width="34" height="11" rx="2.5" fill="#DCEBF2" stroke="#1B1F23" stroke-width="2.25"/>
+  <line x1="17.5" y1="41.5" x2="46.5" y2="41.5" stroke="#1B1F23" stroke-width="1.25" stroke-dasharray="1.6 2.2" stroke-linecap="round"/>
+
+  <!-- Snowflake glyph, centered on the case -->
+  <g stroke="#2E7DB0" stroke-width="1.5" stroke-linecap="round">
+    <line x1="32" y1="42" x2="32" y2="48"/>
+    <line x1="29" y1="43.3" x2="35" y2="46.7"/>
+    <line x1="35" y1="43.3" x2="29" y2="46.7"/>
+  </g>
+</svg>
